@@ -31,6 +31,11 @@
       "groupName": "devbox-toolchain"
     },
     {
+      "description": "Stay on Node 24 LTS everywhere (devbox, .nvmrc, .node-version, package.json engines, setup-node): headlamp-plugin's yargs 17 fails under Node 26 ESM handling",
+      "matchDepNames": ["node", "nodejs"],
+      "allowedVersions": "<25"
+    },
+    {
       "matchManagers": ["github-actions", "flux"],
       "groupName": "all-ci-updates",
       "matchUpdateTypes": ["major", "minor", "patch"]
