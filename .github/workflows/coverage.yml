@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - name: Check secret
         id: checksecret
-        uses: ./.github/actions/exists
+        uses: projectcapsule/github-actions/exists@6a90a158e463125de1ab712cf55bb46c0ad9b91d
         with:
           value: ${{ secrets.FOSSA_API_KEY }}
       - name: "Run FOSSA Scan"
@@ -79,7 +79,7 @@ jobs:
         run: devbox run -- task test test:benchmarks
       - name: Check optional coverage token
         id: checksecret
-        uses: ./.github/actions/exists
+        uses: projectcapsule/github-actions/exists@6a90a158e463125de1ab712cf55bb46c0ad9b91d
         with:
           value: ${{ secrets.CODECOV_TOKEN }}
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
