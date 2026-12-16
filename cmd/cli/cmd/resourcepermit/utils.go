@@ -7,13 +7,14 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"iter"
 	"os"
 	"strings"
 
-	"github.com/alecthomas/chroma/v2"
-	"github.com/alecthomas/chroma/v2/formatters"
-	"github.com/alecthomas/chroma/v2/lexers"
-	"github.com/alecthomas/chroma/v2/styles"
+	"github.com/alecthomas/chroma/v3"
+	"github.com/alecthomas/chroma/v3/formatters"
+	"github.com/alecthomas/chroma/v3/lexers"
+	"github.com/alecthomas/chroma/v3/styles"
 	"github.com/jedib0t/go-pretty/v6/table"
 	"github.com/jedib0t/go-pretty/v6/text"
 	apiruntime "github.com/projectcapsule/capsule/pkg/api/runtime"
@@ -145,7 +146,7 @@ func colorizeYAML(src string) string {
 		return src
 	}
 
-	it, err := lexer.Tokenise(nil, src)
+	it, err := lexer.Tokenise(src)
 	if err != nil {
 		return src
 	}
@@ -153,7 +154,7 @@ func colorizeYAML(src string) string {
 	return colorize(src, it)
 }
 
-func colorize(src string, it chroma.Iterator) string {
+func colorize(src string, it iter.Seq[chroma.Token]) string {
 	// Choose a style; "dracula", "native", "github", etc. Fall back to "native".
 	style := styles.Get("native")
 	if style == nil {

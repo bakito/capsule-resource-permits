@@ -149,8 +149,11 @@ var _ = Describe("creating a GlobalResourcePermitTemplate", Ordered, Label("reso
 
 	Describe("Deletion lifecycle", func() {
 		BeforeEach(func() {
-			brt.Spec.DefaultDuration = &metav1.Duration{Duration: 4 * time.Second}
-			keepFor := resourcepermit.ExtendedDuration(6 * time.Second)
+			// Both phases are transient. Activation latency and second-precision
+			// timestamps shorten the observable windows, so keep them well above
+			// defaultPollInterval or a slow runner can miss a phase entirely.
+			brt.Spec.DefaultDuration = &metav1.Duration{Duration: 15 * time.Second}
+			keepFor := resourcepermit.ExtendedDuration(15 * time.Second)
 			brt.Spec.KeepFor = &keepFor
 		})
 
@@ -164,11 +167,7 @@ var _ = Describe("creating a GlobalResourcePermitTemplate", Ordered, Label("reso
 
 			EventuallyCreation(func() error { return k8sClient.Create(ctx, br) }).Should(Succeed())
 
-			current := &permitsv1beta2.ResourcePermit{}
-			Eventually(func(g Gomega) {
-				g.Expect(k8sClient.Get(ctx, types.NamespacedName{Name: br.Name, Namespace: br.Namespace}, current)).To(Succeed())
-				g.Expect(current.Status.Phase).To(Equal(permitsv1beta2.ResourcePermitPhaseActive))
-			}, defaultTimeoutInterval, defaultPollInterval).Should(Succeed())
+			current := waitForResourcePermitPhase(ctx, br, permitsv1beta2.ResourcePermitPhaseActive)
 
 			err := k8sClient.Delete(ctx, current)
 			Expect(err).To(MatchError(ContainSubstring("cannot be deleted before it has expired")))

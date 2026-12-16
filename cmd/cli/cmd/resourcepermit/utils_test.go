@@ -5,6 +5,7 @@ package resourcepermit
 
 import (
 	"context"
+	"regexp"
 	"testing"
 
 	permitsv1beta2 "github.com/projectcapsule/resource-permits/api/v1beta2"
@@ -59,6 +60,60 @@ func TestRenderedResourceRows(t *testing.T) {
 	assert.Contains(t, firstManifest, "name: first")
 	assert.Contains(t, secondManifest, "kind: Secret")
 	assert.Contains(t, secondManifest, "name: second")
+}
+
+func TestRenderedResourceRowsColorPreservesContent(t *testing.T) {
+	t.Parallel()
+
+	resource := apiruntime.RenderedResource{
+		Policy: apiruntime.ResourceTemplatePolicy{
+			Creation: apiruntime.ResourceCreationPolicyOwner,
+		},
+		Targets: []runtime.RawExtension{
+			{Raw: []byte(`{"apiVersion":"v1","kind":"ConfigMap","metadata":{"name":"first"},"data":{"script":"one\ntwo\n","enabled":"true"}}`)},
+		},
+	}
+
+	plain := renderedResourceRows(resource, false)
+	colored := renderedResourceRows(resource, true)
+
+	require.Len(t, plain, 1)
+	require.Len(t, colored, 1)
+	require.Len(t, colored[0], len(plain[0]))
+
+	for i := range plain[0] {
+		want, ok := plain[0][i].(string)
+		require.True(t, ok)
+		got, ok := colored[0][i].(string)
+		require.True(t, ok)
+
+		assert.NotContains(t, want, "\x1b[")
+		assert.Contains(t, got, "\x1b[")
+		assert.Equal(t, want, stripANSI(got))
+	}
+}
+
+func TestColorizeValue(t *testing.T) {
+	t.Parallel()
+
+	assert.Equal(t, "tenant", colorizeValue("tenant", false))
+	assert.Empty(t, colorizeValue("", true))
+
+	colored := colorizeValue("tenant", true)
+	assert.Contains(t, colored, "\x1b[")
+	assert.Equal(t, "tenant", stripANSI(colored))
+}
+
+func TestColorizeYAMLEmpty(t *testing.T) {
+	t.Parallel()
+
+	assert.Empty(t, colorizeYAML(""))
+}
+
+var ansiSequence = regexp.MustCompile(`\x1b\[[0-9;]*m`)
+
+func stripANSI(s string) string {
+	return ansiSequence.ReplaceAllString(s, "")
 }
 
 func TestImpersonationOptionsApplyTo(t *testing.T) {
