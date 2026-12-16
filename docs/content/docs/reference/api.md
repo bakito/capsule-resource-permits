@@ -612,6 +612,13 @@ Advanced Status Item for pin pointing items in tenants/namespaces.
         </td>
         <td>false</td>
       </tr><tr>
+        <td><b><a href="#resourcepermitstatusprocesseditemsindexstatushealth">health</a></b></td>
+        <td>object</td>
+        <td>
+          Health pins an opt-in health check to the successfully applied object.<br/>
+        </td>
+        <td>false</td>
+      </tr><tr>
         <td><b>lastApply</b></td>
         <td>string</td>
         <td>
@@ -648,6 +655,52 @@ if metadata reconciliation fails, so cleanup respects explicit retention.
 An absent policy on an already applied item preserves legacy behavior.<br/>
         </td>
         <td>false</td>
+      </tr></tbody>
+</table>
+
+
+### ResourcePermit.status.processedItems[index].status.health
+<sup><sup>[↩ Parent](#resourcepermitstatusprocesseditemsindexstatus)</sup></sup>
+
+
+
+Health pins an opt-in health check to the successfully applied object.
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Required</th>
+        </tr>
+    </thead>
+    <tbody><tr>
+        <td><b>digest</b></td>
+        <td>string</td>
+        <td>
+          Digest identifies an opaque content-write revision, including objects without generations.
+It is not a checksum of rendered manifests or Secret values.<br/>
+        </td>
+        <td>true</td>
+      </tr><tr>
+        <td><b>generation</b></td>
+        <td>integer</td>
+        <td>
+          <br/>
+          <br/>
+            <i>Format</i>: int64<br/>
+        </td>
+        <td>true</td>
+      </tr><tr>
+        <td><b>uid</b></td>
+        <td>string</td>
+        <td>
+          UID is a type that holds unique ID values, including UUIDs.  Because we
+don't ONLY use UUIDs, this is an alias to string.  Being a type captures
+intent and helps make sure that UIDs and names do not get conflated.<br/>
+        </td>
+        <td>true</td>
       </tr></tbody>
 </table>
 

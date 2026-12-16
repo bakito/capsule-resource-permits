@@ -294,6 +294,29 @@ spec:
                           description: Indicates wether the resource was created or
                             adopted
                           type: boolean
+                        health:
+                          description: Health pins an opt-in health check to the successfully
+                            applied object.
+                          properties:
+                            digest:
+                              description: |-
+                                Digest identifies an opaque content-write revision, including objects without generations.
+                                It is not a checksum of rendered manifests or Secret values.
+                              type: string
+                            generation:
+                              format: int64
+                              type: integer
+                            uid:
+                              description: |-
+                                UID is a type that holds unique ID values, including UUIDs.  Because we
+                                don't ONLY use UUIDs, this is an alias to string.  Being a type captures
+                                intent and helps make sure that UIDs and names do not get conflated.
+                              type: string
+                          required:
+                          - digest
+                          - generation
+                          - uid
+                          type: object
                         lastApply:
                           description: |-
                             An opaque value that represents the internal version of this object that can
