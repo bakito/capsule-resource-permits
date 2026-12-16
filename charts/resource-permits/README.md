@@ -241,7 +241,7 @@ managed. Local `dev:deploy` uses inline mode to avoid an extra kubectl Job image
 
 ## Deployment and metrics
 
-Image, replicas, resources, probes, security contexts, labels, annotations,
+Image, replicas, revision history, resources, probes, security contexts, labels, annotations,
 scheduling, environment, and extra arguments live under `manager`. Set
 `manager.image.reference` to use a complete image reference, including a digest.
 `serviceAccount` configures identity annotations and image pull secrets.
@@ -349,6 +349,7 @@ finalizers remain can leave managed resources awaiting cleanup.
 | manager.readinessProbe | object | `{"httpGet":{"path":"/readyz","port":8081}}` | Configure the readiness probe using Deployment probe spec |
 | manager.replicaCount | int | `1` | Amount of replicas |
 | manager.resources | object | `{}` | Set the resource requests/limits |
+| manager.revisionHistoryLimit | int | `10` | Number of old ReplicaSets to retain for rollbacks; 0 disables rollbacks |
 | manager.securityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"enabled":true,"readOnlyRootFilesystem":true,"runAsNonRoot":true,"runAsUser":1000}` | Set the securityContext for the container |
 | manager.tolerations | list | `[]` | Set list of tolerations |
 | manager.topologySpreadConstraints | list | `[]` | Set topology spread constraints |
