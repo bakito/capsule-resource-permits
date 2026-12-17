@@ -18,3 +18,5 @@ annotations:
   artifacthub.io/changes: |-
     - kind: fixed
       description: crd hook job is allowed to create crds
+    - kind: added
+      description: manager.revisionHistoryLimit value to configure the controller deployment revision history

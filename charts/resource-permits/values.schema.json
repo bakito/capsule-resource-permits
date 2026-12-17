@@ -329,6 +329,11 @@
                     "description": "Set the resource requests/limits",
                     "type": "object"
                 },
+                "revisionHistoryLimit": {
+                    "description": "Number of old ReplicaSets to retain for rollbacks; 0 disables rollbacks",
+                    "type": "integer",
+                    "minimum": 0
+                },
                 "securityContext": {
                     "description": "Set the securityContext for the container",
                     "type": "object",

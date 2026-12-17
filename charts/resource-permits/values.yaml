@@ -81,6 +81,9 @@ crds:
 manager:
   # -- Amount of replicas
   replicaCount: 1
+  # @schema minimum: 0
+  # -- Number of old ReplicaSets to retain for rollbacks; 0 disables rollbacks
+  revisionHistoryLimit: 10
 
   image:
     # -- Set the image registry
