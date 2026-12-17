@@ -385,6 +385,28 @@ tasks:
         rm -f "$IMAGE_ARCHIVE"
         ko build ./cmd/controller --bare "--tags=$IMAGE_TAG" --push=false "--platform=$IMAGE_PLATFORM" "--tarball=$IMAGE_ARCHIVE" --tag-only
 
+  image:export:
+    desc: Export a multi-platform OCI image and native SBOMs without publishing.
+    env:
+      VERSION: '{{.VERSION}}'
+      EXPORT_DIR: '{{.EXPORT_DIR | default (printf "%s/dist/images/resource-permits" .ROOT_DIR)}}'
+      KO_DOCKER_REPO: '{{.KO_DOCKER_REPO | default (printf "%s/%s" .REGISTRY .REPOSITORY)}}'
+      KO_TAGS: '{{.KO_TAGS | default .VERSION}}'
+      PLATFORMS: '{{.PLATFORMS}}'
+    cmds:
+      - |
+        if [[ -e "$EXPORT_DIR/image" || -e "$EXPORT_DIR/sbom" ]]; then
+          echo 'Use a fresh EXPORT_DIR for each image export.' >&2
+          exit 1
+        fi
+        mkdir -p .task "$EXPORT_DIR/sbom"
+        staging=.task/ko-export-resource-permits
+        mkdir "$staging"
+        trap 'rm -rf -- "$staging"' EXIT
+        ko build ./cmd/controller --bare --tags="$KO_TAGS" --push=false --platform="$PLATFORMS" \
+          --oci-layout-path="$staging/image" --sbom-dir="$EXPORT_DIR/sbom"
+        mv -- "$staging/image" "$EXPORT_DIR/image"
+
   image:push:
     desc: Publish multi-platform images with ko and print the immutable index reference.
     aliases: [ko-publish-controller]

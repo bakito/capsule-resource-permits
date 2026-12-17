@@ -78,6 +78,8 @@ metadata branch. Plugin code remains under `headlamp/`.
 ## Images, charts, and releases
 
 `task image:build` produces a local ko archive without a registry push.
+`task image:export` exports a multi-platform OCI layout and native SPDX SBOMs to
+`EXPORT_DIR` without publishing. Use a fresh export directory for each build.
 `task image:push` explicitly publishes and prints one immutable image reference.
 `task image:sign IMAGE_REF=...` signs it with Cosign. `task helm:package` and
 `task helm:push` handle the chart; `task helm:docs` generates the chart README
@@ -96,8 +98,9 @@ space, for example `task release:snapshot RELEASE_PARALLELISM=2`.
 CI retains Devbox's Nix-store cache and shares Go module downloads. Go compiler
 caches use separate build, test, e2e, and release scopes, including their restore
 prefixes, so releases do not restore race-test compiler outputs. ko layers are
-cached only by image and e2e jobs. The new cache keys do not restore the previous
-combined cache. GitHub's branch/tag cache-access restrictions still apply.
+cached by local image builds and e2e jobs. The shared isolated image builder uses
+fresh tool and build state without restoring repository caches. The new cache keys
+do not restore the previous combined cache. GitHub's branch/tag cache-access restrictions still apply.
 Release and snapshot workflows report free disk space and inodes before setup,
 before compilation, and after completion or failure.
 
@@ -107,6 +110,31 @@ The intended docs URL is `https://resource-permits.addons.projectcapsule.dev/`;
 configure its DNS and Pages custom domain before publishing, or override
 `DOCS_BASE_URL` for another location. This migration does not publish or change DNS.
 Configure `CODECOV_TOKEN`, optional `FOSSA_API_KEY`/`SCORECARD_READ_TOKEN`, and
-`HELM_CHARTS_PUSH_TOKEN` as appropriate. Private repositories need explicit
-`SLSA_PUBLIC_PROVENANCE=true` to publish provenance to Rekor. Configure GHCR,
-Pages and security-analysis permissions for the repository's visibility/plan.
+`HELM_CHARTS_PUSH_TOKEN` as appropriate. Image and OCI chart releases use the
+SHA-pinned shared `release-ko.yml` and `release-helm.yml` workflows. They build with
+read-only access. Separate fresh runners publish, sign, and create GitHub
+build-provenance attestations without executing repository code. Helm Pages publication and GoReleaser archives remain separate.
+The shared builder provides pinned Task and ko; local development uses Devbox.
+Configure GHCR, Pages, attestations and security-analysis permissions for the
+repository's visibility/plan. See [GitHub's artifact attestation documentation](https://docs.github.com/en/actions/concepts/security/artifact-attestations).
+
+To verify a release, select its immutable OCI digest, source commit and the shared
+builder commit pinned in that release's workflow. Use a current GitHub CLI:
+
+```sh
+IMAGE_DIGEST=sha256:... # Published image digest
+SOURCE_COMMIT=... # Commit referenced by the release tag
+BUILDER_COMMIT=... # Full shared-actions commit from that release's workflow
+
+gh attestation verify "oci://ghcr.io/projectcapsule/resource-permits@$IMAGE_DIGEST" \
+  --repo projectcapsule/resource-permits \
+  --signer-workflow projectcapsule/github-actions/.github/workflows/release-ko.yml \
+  --signer-digest "$BUILDER_COMMIT" --source-digest "$SOURCE_COMMIT" \
+  --deny-self-hosted-runners
+```
+
+For the chart, use `oci://ghcr.io/projectcapsule/charts/resource-permits@sha256:...`
+and the `release-helm.yml` signer workflow. Native image SBOMs are retained in the
+`sbom-resource-permits` workflow artifact and attached to the image registry.
+GoReleaser archives retain their matching `.sigstore.json` Cosign bundles; they
+are signed by this repository's `releaser.yml`, independently of OCI attestations.

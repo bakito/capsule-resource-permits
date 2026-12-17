@@ -37,12 +37,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish Headlamp metadata
-        uses: projectcapsule/github-actions/headlamp-publish@88b19103c6f3a8e6ab172bc17d4bfd181ac37118
+        uses: projectcapsule/github-actions/headlamp-publish@6a90a158e463125de1ab712cf55bb46c0ad9b91d
         with:
           build-root: headlamp/
           archive: dist/resource-permits-*.tar.gz
           target-branch: headlamp-plugin
-          node-version: '24.21.0'
+          node-version: '24.22.3'
           metadata-template: artifacthub-pkg.yml
       - name: Report final disk availability
         if: always()
