@@ -46,7 +46,7 @@ archives:
   - id: headlamp
     meta: true
     name_template: 'resource-permits-{{ .Version }}'
-    wrap_in_directory: headlamp
+    wrap_in_directory: resource-permits
     files:
       - src: headlamp/dist/main.js
         strip_parent: true
