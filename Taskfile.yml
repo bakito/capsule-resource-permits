@@ -193,7 +193,9 @@ tasks:
       - |
         scratch=$(mktemp -d)
         trap 'rm -rf "$scratch"' EXIT
-        npm run package -- . "$scratch"
+        # The SDK names the archive root after the plugin directory.
+        ln -s "$PWD" "$scratch/resource-permits"
+        npm run package -- "$scratch/resource-permits" "$scratch"
         mkdir -p ../dist/headlamp
         mv "$scratch"/*.tar.gz ../dist/headlamp/
 

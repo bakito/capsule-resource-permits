@@ -191,11 +191,12 @@ kubectl plugin, and Headlamp plugin. The release hook runs
 `headlamp/dist/package.json`. Source package files remain unchanged.
 
 GoReleaser packages `resource-permits-<version>.tar.gz` containing
-`headlamp/main.js`, `headlamp/package.json`, and `headlamp/LICENSE`. The archive
-is included in checksums, SBOM generation, and Cosign signing. Archives, SBOMs,
-and checksums receive `.sigstore.json` bundles before the GitHub release is
-published, supporting immutable releases. Image and OCI Helm chart workflows
-also sign their published digests with Cosign.
+`resource-permits/main.js`, `resource-permits/package.json`, and
+`resource-permits/LICENSE`, so it can be extracted directly into the Headlamp
+plugins directory. The archive is included in checksums, SBOM generation, and
+Cosign signing. Archives, SBOMs, and checksums receive `.sigstore.json` bundles
+before the GitHub release is published, supporting immutable releases. Image and OCI
+Helm chart workflows also sign their published digests with Cosign.
 
 After GoReleaser succeeds, the release workflow calls the pinned shared
 `headlamp-publish` action with its `archive` input. The action verifies the
