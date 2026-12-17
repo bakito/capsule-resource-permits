@@ -26,7 +26,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kubernetes: ['v1.34.11', 'v1.35.8', 'v1.36.4', 'v1.37.0']
+        # Latest 4 Kubernetes minors published by kind, maintained by Renovate.
+        kubernetes:
+          - 'v1.34.11' # renovate: kind-node latest-3
+          - 'v1.35.8' # renovate: kind-node latest-2
+          - 'v1.36.4' # renovate: kind-node latest-1
+          - 'v1.37.0' # renovate: kind-node latest-0
         mode: [standalone]
         include:
           # Keep tenant and ownership-safety coverage as an explicit integration run.
