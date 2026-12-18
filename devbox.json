@@ -21,7 +21,7 @@
     "git": "2.56.1",
     "bash": "5",
     "helm-docs": "1.14.2",
-    "goreleaser": "2.20.1",
+    "goreleaser": "2.20.2",
     "openssl": "3.6.4",
     "lychee": "0.24.2",
     "fluxcd": "2.10.1",
