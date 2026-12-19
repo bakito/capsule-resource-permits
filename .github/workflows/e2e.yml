@@ -35,7 +35,7 @@ jobs:
         mode: [standalone]
         include:
           # Keep tenant and ownership-safety coverage as an explicit integration run.
-          - kubernetes: v1.36.1
+          - kubernetes: v1.36.1 # renovate: kind-node latest-1
             mode: capsule
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
