@@ -22,6 +22,11 @@
       "enabled": true
     }
   },
+  "npm": {
+    "lockFileMaintenance": {
+      "enabled": true
+    }
+  },
   "flux": {
     "managerFilePatterns": ["/^.*flux\\.yaml$/"]
   },

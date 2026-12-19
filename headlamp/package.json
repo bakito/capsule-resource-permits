@@ -32,7 +32,12 @@
     ]
   },
   "overrides": {
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "tar": "^8.1.10",
+    "css-what": "^8.1.0",
+    "glob@>=9": "^15.0.9",
+    "minimatch@>=7": "^11.0.19",
+    "webpack-dev-middleware": "^7.4.6"
   },
   "devDependencies": {
     "@kinvolk/headlamp-plugin": "^0.14.0"
