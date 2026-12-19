@@ -1,6 +1,8 @@
 module github.com/projectcapsule/resource-permits
 
-go 1.27.3
+go 1.27.4
+
+toolchain go1.27.5
 
 require (
 	github.com/alecthomas/chroma/v3 v3.1.0
