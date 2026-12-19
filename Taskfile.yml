@@ -19,7 +19,7 @@ vars:
   ARTIFACTS: '{{.ARTIFACTS | default "artifacts"}}'
   KIND_CLUSTER: '{{.KIND_CLUSTER | default "resource-permits-e2e"}}'
   CERT_MANAGER_VERSION: '{{.CERT_MANAGER_VERSION | default "v1.21.2"}}'
-  KIND_NODE_IMAGE: '{{.KIND_NODE_IMAGE | default "kindest/node:v1.36.1"}}'
+  KIND_NODE_IMAGE: '{{.KIND_NODE_IMAGE | default "kindest/node:v1.36.4"}}' # renovate: kind-node latest-1
   GO_TEST_FLAGS: '{{.GO_TEST_FLAGS | default "-race"}}'
   RELEASE_PARALLELISM: '{{.RELEASE_PARALLELISM | default "1"}}'
   ENTERPRISE_VERSION: '{{.ENTERPRISE_VERSION | default ""}}'
